@@ -1,30 +1,30 @@
 class Solution {
-    public int solve(int[] piles,int k,int h){
-        int n=piles.length;
-        long  cnt=0;
-        for(int pile:piles){
-            if(pile%k==0)cnt+=pile/k;
-            else cnt+=(pile/k)+1;
+    public boolean solve(int[] piles,int h,int mid){
+        long sum=0;
+        for(int i=0;i<piles.length;i++){
+            sum+=piles[i]/mid;
+            if(piles[i]%mid!=0)sum++;
         }
-        if (cnt<=h)return 1;
-        return 0;
-    } 
+        return sum<=h;
+    }
     public int minEatingSpeed(int[] piles, int h) {
-        int n=piles.length;
         int low=1;
-        int high=0;
-        for(int i=0;i<n;i++){
-            high=Math.max(piles[i],high);
+        int high=1;
+        for(int i=0;i<piles.length;i++){
+            high=Math.max(high,piles[i]);
         }
-        long  ans=0;
+        int ans=0;
+
         while(low<=high){
             int mid=(low+high)/2;
-            if(solve(piles,mid,h)==1){
+            if(solve(piles,h,mid)){
                 ans=mid;
                 high=mid-1;
             }
-            else low=mid+1;
+            else{
+                low=mid+1;
+            }
         }
-        return (int)ans;
+        return ans;
     }
 }
